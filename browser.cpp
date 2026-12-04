@@ -50,20 +50,11 @@ public:
      */
     ~BrowserHistory()
     {
-        // YOUR CODE HERE
         curr=head;
-        Node* temp;
-        if(curr->next)temp=curr->next;
-        if(!curr->next){
+        while(curr!=nullptr){
+            Node* temp=curr->next;
             delete curr;
-            return;
-        }
-        while(curr){
-            delete curr;
-            if(temp){
-                curr=temp;
-                temp=temp->next;
-            }
+            curr =temp;
         }
     }
     
@@ -131,7 +122,47 @@ int main()
     assert(bh->back(3) == "google.com");
     assert(bh->back(1) == "google.com");
     assert(bh->forward(2) == "wikipedia.com");
-    cout << "Tests passed" << endl;
+    delete bh;
 
+    BrowserHistory bh1("home.com");
+    bh1.visit("page1.com");
+    bh1.visit("page2.com");
+    bh1.visit("page3.com");
+    assert(bh1.back(2) == "page1.com");
+    bh1.visit("newbranch.com");
+    assert(bh1.forward(1) == "newbranch.com");
+    assert(bh1.back(1) == "page1.com");
+    assert(bh1.back(1) == "home.com");
+
+    BrowserHistory bh2("onlypage.com");
+    assert(bh2.back(1) == "onlypage.com");
+    assert(bh2.back(10) == "onlypage.com");
+    assert(bh2.forward(1) == "onlypage.com");
+    assert(bh2.forward(10) == "onlypage.com");
+
+    BrowserHistory bh3("a.com");
+    bh3.visit("b.com");
+    bh3.visit("c.com");
+    assert(bh3.back(999) == "a.com");
+    assert(bh3.forward(999) == "c.com");
+
+    BrowserHistory bh4("start.com");
+    bh4.visit("middle.com");
+    bh4.visit("end.com");
+    assert(bh4.back(0) == "end.com");
+    assert(bh4.forward(0) == "end.com");
+    assert(bh4.back(1) == "middle.com");
+    assert(bh4.back(0) == "middle.com");
+    assert(bh4.forward(0) == "middle.com");
+
+    BrowserHistory bh5("root.com");
+    bh5.visit("old1.com");
+    bh5.visit("old2.com");
+    assert(bh5.back(2) == "root.com");
+    bh5.visit("fresh1.com");
+    assert(bh5.forward(5) == "fresh1.com");
+    bh5.visit("fresh2.com");
+    assert(bh5.back(1) == "fresh1.com");
+    assert(bh5.back(1) == "root.com");
     
 }
